@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GetFlowersDaily has a new home</title>
+  <meta name="description" content="Fresh flowers delivered on your date. GetFlowersDaily, Guntur, has moved to a new address.">
+  <meta name="theme-color" content="#081711">
+  <link rel="canonical" href="https://getflowerdaily.netlify.app/">
+  <noscript><meta http-equiv="refresh" content="6; url=https://getflowerdaily.netlify.app/"></noscript>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+Telugu:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Light Mode: Warm Cotton Linen & Botanical Emerald */
+      --bg: #f6f1e7;
+      --surface: rgba(255, 253, 248, 0.88);
+      --niche: linear-gradient(180deg, #efe7d6 0%, #f9f5ec 100%);
+      --ink: #0f241c;
+      --ink-soft: #4e6158;
+      --gold: #b87c14;
+      --gold-bright: #dda02a;
+      --line: rgba(15, 36, 28, 0.11);
+      --line-gold: rgba(184, 124, 20, 0.28);
+      --cta-bg: #0f291f;
+      --cta-hover: #173c2e;
+      --cta-ink: #fbf8f1;
+      --pill-bg: rgba(15, 36, 28, 0.04);
+      --shadow: 0 32px 80px -24px rgba(15, 36, 28, 0.18), 0 2px 12px rgba(15, 36, 28, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* Dark Mode: Deep Velvet Emerald & Burnished Gold */
+        --bg: #06140f;
+        --surface: rgba(11, 31, 24, 0.82);
+        --niche: linear-gradient(180deg, rgba(22, 58, 44, 0.58) 0%, rgba(8, 24, 18, 0.85) 100%);
+        --ink: #f5efe2;
+        --ink-soft: #9bb0a5;
+        --gold: #e5b14a;
+        --gold-bright: #f4ca72;
+        --line: rgba(245, 239, 226, 0.09);
+        --line-gold: rgba(229, 177, 74, 0.24);
+        --cta-bg: #e5b14a;
+        --cta-hover: #f1c363;
+        --cta-ink: #0a1f17;
+        --pill-bg: rgba(245, 239, 226, 0.04);
+        --shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { height: 100%; -webkit-text-size-adjust: 100%; }
+
+    body {
+      min-height: 100dvh;
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Subtle Studio Lighting & Tactile Film Grain */
+    .studio-light {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(65% 55% at 22% 18%, color-mix(in srgb, var(--gold) 15%, transparent), transparent 70%),
+        radial-gradient(55% 50% at 85% 85%, color-mix(in srgb, #e07a52 10%, transparent), transparent 72%);
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #bg-petals {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Architectural Editorial Card */
+    .atelier-card {
+      width: 100%;
+      max-width: 54rem;
+      background: var(--surface);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      overflow: hidden;
+      position: relative;
+      animation: cardReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Hairline gold accent at top */
+    .atelier-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 8%; right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line-gold), transparent);
+      pointer-events: none;
+    }
+
+    /* LEFT WING: Botanical Niche */
+    .visual-wing {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--line);
+      position: relative;
+    }
+
+    .niche {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1 / 1.06;
+      background: var(--niche);
+      border: 1px solid var(--line-gold);
+      border-radius: 160px 160px 20px 20px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.35) inset;
+    }
+
+    .niche::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 154px 154px 14px 14px;
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+
+    #bloom-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .origin-caption {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      opacity: 0.85;
+    }
+
+    .origin-caption span.sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* RIGHT WING: Editorial Narrative */
+    .content-wing {
+      padding: 44px 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand b { color: var(--gold); font-weight: 700; }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-gold);
+      background: color-mix(in srgb, var(--gold) 8%, transparent);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+      animation: pulseDot 2.2s ease-out infinite;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.1rem, 4.2vw, 2.85rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink);
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .te {
+      font-family: "Noto Sans Telugu", system-ui, sans-serif;
+      margin: 12px 0 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+    }
+
+    .desc {
+      margin: 12px 0 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 36ch;
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+    }
+
+    /* Address Copy Module */
+    .address-box {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 7px 7px 16px;
+      border-radius: 14px;
+      background: var(--pill-bg);
+      border: 1px solid var(--line);
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+    }
+
+    .address-url {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .copy-btn:hover { border-color: var(--gold); }
+    .copy-btn:active { transform: scale(0.96); }
+    .copy-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* Precision Countdown Track */
+    .progress-block {
+      margin-top: 22px;
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: fillScale var(--wait, 4s) linear 0.35s forwards;
+      will-change: transform;
+    }
+
+    /* Primary CTA */
+    .go {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 14px;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
+    }
+
+    .go:hover {
+      background: var(--cta-hover);
+      transform: translateY(-1.5px);
+      box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.42);
+    }
+    .go:active { transform: translateY(0) scale(0.985); }
+    .go:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .go svg { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .go:hover svg { transform: translateX(4px); }
+
+    .note {
+      margin: 14px 0 0;
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      opacity: 0.78;
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.54s both;
+    }
+
+    /* ==========================================
+       RESPONSIVE MOBILE & TABLET ARCHITECTURE
+       ========================================== */
+    @media (max-width: 840px) {
+      .atelier-card {
+        max-width: 26.5rem;
+        grid-template-columns: 1fr;
+        border-radius: 26px;
+      }
+
+      .visual-wing {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 22px 22px 18px;
+      }
+
+      .niche {
+        max-width: 190px;
+        aspect-ratio: 1 / 0.96;
+        border-radius: 120px 120px 16px 16px;
+      }
+
+      .niche::after {
+        border-radius: 114px 114px 11px 11px;
+      }
+
+      .origin-caption {
+        margin-top: 12px;
+        font-size: 0.64rem;
+      }
+
+      .content-wing {
+        padding: 24px 22px 24px;
+        text-align: center;
+      }
+
+      .eyebrow-row {
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        font-size: clamp(1.85rem, 8.2vw, 2.25rem);
+      }
+
+      .te {
+        margin-top: 8px;
+        font-size: 0.9rem;
+      }
+
+      .desc {
+        margin: 8px auto 0;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      .address-box {
+        margin-top: 18px;
+        padding: 6px 6px 6px 14px;
+      }
+
+      .address-url {
+        font-size: 0.82rem;
+      }
+
+      .copy-btn {
+        min-height: 38px;
+      }
+
+      .progress-block {
+        margin-top: 18px;
+      }
+
+      .go {
+        margin-top: 16px;
+        min-height: 50px;
+      }
+    }
+
+    /* Ultra-compact phones (e.g., 360px wide or short viewports) */
+    @media (max-width: 390px), (max-height: 700px) and (max-width: 840px) {
+      body { padding: 12px; }
+      .visual-wing { padding: 16px 18px 14px; }
+      .niche { max-width: 154px; }
+      .origin-caption { display: none; }
+      .content-wing { padding: 18px 18px 20px; }
+      .eyebrow-row { margin-bottom: 12px; }
+      .desc { font-size: 0.84rem; }
+      .address-box { margin-top: 14px; }
+      .progress-block { margin-top: 14px; }
+      .go { margin-top: 14px; min-height: 48px; }
+      .note { margin-top: 10px; font-size: 0.72rem; }
+    }
+
+    /* Motion Keyframes */
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes fillScale {
+      to { transform: scaleX(1); }
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .bar i { transform: scaleX(1); }
+      #bg-petals { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-light" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="bg-petals" aria-hidden="true"></canvas>
+
+  <main class="atelier-card">
+    <!-- Botanical Stage -->
+    <section class="visual-wing" aria-hidden="true">
+      <div class="niche">
+        <canvas id="bloom-canvas" width="280" height="280"></canvas>
+      </div>
+      <div class="origin-caption">
+        <span>Guntur</span>
+        <span class="sep"></span>
+        <span>Fresh Daily</span>
+      </div>
+    </section>
+
+    <!-- Editorial Content -->
+    <section class="content-wing">
+      <div class="eyebrow-row">
+        <div class="brand">GetFlowers<b>Daily</b></div>
+        <span class="status-tag"><span class="live-dot" aria-hidden="true"></span>New Address</span>
+      </div>
+
+      <h1>We&rsquo;ve moved to <em>a new home</em></h1>
+      <p class="te">తాజా పూలు, ప్రతి ఉదయం</p>
+      <p class="desc">Fresh flowers, delivered on your date. We&rsquo;re taking you to our new storefront now.</p>
+
+      <div class="address-box">
+        <span class="address-url">getflowerdaily.netlify.app</span>
+        <button type="button" class="copy-btn" id="copyUrl" aria-label="Copy new shop URL">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copyLabel">Copy</span>
+        </button>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-meta">
+          <span id="count" aria-live="polite">Redirecting in 4 seconds…</span>
+          <span id="pct">0%</span>
+        </div>
+        <div class="bar" role="progressbar" aria-label="Redirect progress" aria-valuemin="0" aria-valuemax="100">
+          <i id="fill"></i>
+        </div>
+      </div>
+
+      <a class="go" id="go" href="https://getflowerdaily.netlify.app/">
+        Go to the shop now
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+
+      <p class="note">Please update your bookmark — this page is temporary.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var TARGET = "https://getflowerdaily.netlify.app/";
+      var SECONDS = 4;
+      var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+      /* =======================================================
+         1. 3D VOLUMETRIC BOTANICAL BLOOM WITH PARALLAX
+         ======================================================= */
+      var canvas = document.getElementById("bloom-canvas");
+      var ctx = canvas.getContext("2d");
+      var W = 280, H = 280;
+      canvas.width = W * DPR;
+      canvas.height = H * DPR;
+      ctx.scale(DPR, DPR);
+
+      var CX = W * 0.5;
+      var CY = 178;
+
+      // Interactive gentle pointer parallax (desktop)
+      var targetYaw = 0, targetPitch = 0.50;
+      var curYaw = 0, curPitch = 0.50;
+
+      window.addEventListener("pointermove", function (e) {
+        if (REDUCED || e.pointerType === "touch") return;
+        var nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        var ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        targetYaw = nx * 0.22;
+        targetPitch = 0.50 + ny * 0.12;
+      }, { passive: true });
+
+      // 32 layered petals + 5 sepals
+      var layers = [
+        { count: 5,  r0: 3,  len: 36, wid: 12, maxPhi: 1.54, cup: 3,  curl: 7,  delay: 0.06, type: "sepal" },
+        { count: 9,  r0: 4,  len: 78, wid: 29, maxPhi: 1.24, cup: 11, curl: 14, delay: 0.15, type: "outer" },
+        { count: 8,  r0: 3,  len: 72, wid: 26, maxPhi: 0.94, cup: 12, curl: 8,  delay: 0.28, type: "mid"   },
+        { count: 8,  r0: 2,  len: 62, wid: 22, maxPhi: 0.62, cup: 10, curl: 4,  delay: 0.42, type: "inner" },
+        { count: 7,  r0: 1,  len: 50, wid: 18, maxPhi: 0.34, cup: 8,  curl: 0,  delay: 0.56, type: "heart" }
+      ];
+
+      var petals = [];
+      layers.forEach(function (L, li) {
+        var baseOffset = li * 0.68;
+        for (var i = 0; i < L.count; i++) {
+          var jitter = (Math.sin(i * 12.9898 + li * 78.233) * 0.5) * 0.14;
+          petals.push({
+            theta: (i / L.count) * Math.PI * 2 + baseOffset + jitter,
+            r0: L.r0,
+            len: L.len * (0.94 + Math.abs(Math.sin(i * 3.7 + li)) * 0.11),
+            wid: L.wid * (0.93 + Math.abs(Math.cos(i * 2.9 + li)) * 0.12),
+            maxPhi: L.maxPhi + jitter * 0.16,
+            cup: L.cup,
+            curl: L.curl,
+            delay: L.delay + (i % 3) * 0.035,
+            type: L.type,
+            phase: i * 1.15 + li * 2.1,
+            hasDew: (L.type === "outer" && (i === 1 || i === 6))
+          });
+        }
+      });
+
+      var stamens = [];
+      for (var s = 0; s < 20; s++) {
+        stamens.push({
+          theta: s * 2.39996,
+          rad: 3 + Math.sqrt(s / 20) * 13,
+          height: 26 + (1 - s / 20) * 16 + Math.sin(s * 5) * 3,
+          tilt: 0.12 + (s / 20) * 0.34,
+          phase: s * 0.7
+        });
+      }
+
+      var pollen = [];
+      for (var p = 0; p < 14; p++) {
+        pollen.push({
+          x: CX + (Math.random() - 0.5) * 105,
+          y: CY - 20 - Math.random() * 100,
+          r: 1 + Math.random() * 1.5,
+          vy: 0.16 + Math.random() * 0.22,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function project(wx, wy, wz, windX, windZ, cosP, sinP, cosY, sinY) {
+        var bend = Math.max(0, wy) * 0.002;
+        var bx = wx + wy * windX * 0.08 + bend * windX * 14;
+        var bz = wz + wy * windZ * 0.08;
+
+        // Yaw rotation
+        var xYaw = bx * cosY - bz * sinY;
+        var zYaw = bx * sinY + bz * cosY;
+
+        // Pitch rotation
+        var yRot = wy * cosP - zYaw * sinP;
+        var zRot = wy * sinP + zYaw * cosP;
+
+        var persp = 460 / (460 - zRot);
+        return { x: CX + xYaw * persp, y: CY - yRot * persp, z: zRot };
+      }
+
+      function getPetalMesh(pt, openP, t, windX, windZ, cosP, sinP, cosY, sinY) {
+        var flutter = Math.sin(t * 1.45 + pt.phase) * 0.022 * openP;
+        var phi = 0.06 + (pt.maxPhi - 0.06) * openP + flutter;
+        var scale = 0.36 + 0.64 * easeOutCubic(clamp(openP * 1.35, 0, 1));
+        var len = pt.len * scale;
+        var wid = pt.wid * scale;
+        var sinPhi = Math.sin(phi), cosPhi = Math.cos(phi);
+        var sinT = Math.sin(pt.theta), cosT = Math.cos(pt.theta);
+
+        function toWorld(lx, ly, lz) {
+          var ry = ly * cosPhi - lz * sinPhi;
+          var rz = ly * sinPhi + lz * cosPhi + pt.r0;
+          return project(
+            lx * cosT + rz * sinT,
+            ry,
+            -lx * sinT + rz * cosT,
+            windX, windZ, cosP, sinP, cosY, sinY
+          );
+        }
+
+        var stations = [
+          { t: 0.00, w: 0.16, c: 0.0 },
+          { t: 0.28, w: 0.72, c: 0.5 },
+          { t: 0.60, w: 1.00, c: 0.8 },
+          { t: 0.86, w: 0.60, c: 0.4 },
+          { t: 1.00, w: 0.00, c: 0.0 }
+        ];
+
+        var left = [], right = [], spine = [];
+        for (var i = 0; i < stations.length; i++) {
+          var st = stations[i];
+          var ly = st.t * len;
+          var w = st.w * wid * 0.5;
+          var curlZ = pt.curl * Math.pow(st.t, 2.4) * openP;
+          var cupEdge = -pt.cup * st.c * 0.55;
+          var cupMid = -pt.cup * st.c * 0.15;
+
+          spine.push(toWorld(0, ly, curlZ + cupMid));
+          if (st.w > 0) {
+            left.push(toWorld(-w, ly, curlZ + cupEdge));
+            right.push(toWorld(w, ly, curlZ + cupEdge));
+          }
+        }
+
+        var innerFacing = clamp(0.5 - Math.cos(pt.theta + curYaw) * 0.5 + (phi / 1.6) * 0.35, 0, 1);
+        return {
+          pt: pt, left: left, right: right, spine: spine,
+          depth: spine[2].z * 0.72 + spine[4].z * 0.28,
+          innerFacing: innerFacing,
+          open: openP
+        };
+      }
+
+      function drawPetalMesh(mesh) {
+        var l = mesh.left, r = mesh.right, sp = mesh.spine, pt = mesh.pt;
+        var base = sp[0], tip = sp[4];
+        var f = mesh.innerFacing;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(base.x, base.y);
+        ctx.bezierCurveTo(l[0].x, l[0].y, l[1].x, l[1].y, l[2].x, l[2].y);
+        ctx.quadraticCurveTo(l[3].x, l[3].y, tip.x, tip.y);
+        ctx.quadraticCurveTo(r[3].x, r[3].y, r[2].x, r[2].y);
+        ctx.bezierCurveTo(r[1].x, r[1].y, r[0].x, r[0].y, base.x, base.y);
+        ctx.closePath();
+
+        var grad = ctx.createLinearGradient(base.x, base.y, tip.x, tip.y);
+        if (pt.type === "sepal") {
+          grad.addColorStop(0, "#103220");
+          grad.addColorStop(0.55, "#236140");
+          grad.addColorStop(1, "#4c9e70");
+        } else if (pt.type === "outer") {
+          grad.addColorStop(0, f > 0.5 ? "#8c2c10" : "#6c1f0b");
+          grad.addColorStop(0.42, f > 0.5 ? "#e56d38" : "#c75224");
+          grad.addColorStop(0.84, f > 0.5 ? "#ffb87a" : "#ee8e5c");
+          grad.addColorStop(1, "#ffe5c4");
+        } else if (pt.type === "mid") {
+          grad.addColorStop(0, "#ad460b");
+          grad.addColorStop(0.42, f > 0.5 ? "#f29820" : "#d97515");
+          grad.addColorStop(0.82, "#ffd15c");
+          grad.addColorStop(1, "#fff1c2");
+        } else if (pt.type === "inner") {
+          grad.addColorStop(0, "#c26108");
+          grad.addColorStop(0.45, "#f7b52d");
+          grad.addColorStop(0.85, "#ffe285");
+          grad.addColorStop(1, "#fff8db");
+        } else {
+          grad.addColorStop(0, "#d1740a");
+          grad.addColorStop(0.5, "#fbc846");
+          grad.addColorStop(1, "#fffbe8");
+        }
+
+        ctx.shadowColor = "rgba(14, 7, 2, 0.28)";
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 3;
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+
+        ctx.strokeStyle = pt.type === "sepal"
+          ? "rgba(145, 225, 175, 0.22)"
+          : "rgba(255, 248, 220, " + (0.18 + f * 0.26).toFixed(2) + ")";
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+
+        // Delicate spine vein
+        if (pt.type !== "sepal" && mesh.open > 0.25) {
+          ctx.beginPath();
+          ctx.moveTo(base.x, base.y);
+          ctx.quadraticCurveTo(sp[2].x, sp[2].y, tip.x, tip.y);
+          ctx.strokeStyle = "rgba(255, 250, 232, " + (0.12 + f * 0.1).toFixed(2) + ")";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+
+        // Glistening morning dewdrop on select outer petals
+        if (pt.hasDew && mesh.open > 0.82) {
+          var dx = (sp[2].x + r[2].x) * 0.5;
+          var dy = (sp[2].y + r[2].y) * 0.5;
+          var da = clamp((mesh.open - 0.82) / 0.18, 0, 1);
+          ctx.globalAlpha = da * 0.85;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+          ctx.beginPath();
+          ctx.arc(dx, dy, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(dx - 0.7, dy - 0.7, 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawStemAndLeaves(stemGrow, windX) {
+        if (stemGrow <= 0.01) return;
+        var baseX = CX, baseY = H - 14;
+        var topX = CX + windX * 3.5;
+        var topY = CY + 6;
+        var curTopY = baseY + (topY - baseY) * stemGrow;
+        var curTopX = baseX + (topX - baseX) * stemGrow;
+
+        ctx.save();
+        var sGrad = ctx.createLinearGradient(baseX, baseY, curTopX, curTopY);
+        sGrad.addColorStop(0, "#103320");
+        sGrad.addColorStop(0.6, "#286b47");
+        sGrad.addColorStop(1, "#439467");
+        ctx.strokeStyle = sGrad;
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(baseX, baseY);
+        ctx.quadraticCurveTo(baseX - 4 + windX * 2, (baseY + curTopY) * 0.5, curTopX, curTopY);
+        ctx.stroke();
+
+        var leafP = easeOutCubic(clamp((stemGrow - 0.35) / 0.65, 0, 1));
+        if (leafP > 0.01) {
+          drawLeaf(baseX + windX * 1.2, baseY - 26, -1, leafP, windX);
+          drawLeaf(baseX + windX * 1.5, baseY - 32,  1, leafP * 0.95, windX);
+        }
+        ctx.restore();
+      }
+
+      function drawLeaf(ox, oy, dir, p, windX) {
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.rotate((dir * -0.14) + windX * 0.05);
+        ctx.scale(p, p);
+
+        var tipX = dir * 64;
+        var tipY = -28;
+        var lg = ctx.createLinearGradient(0, 0, tipX, tipY);
+        lg.addColorStop(0, "#134028");
+        lg.addColorStop(0.55, "#2b784f");
+        lg.addColorStop(1, "#5fb885");
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(dir * 18, 5, dir * 48, -4, tipX, tipY);
+        ctx.bezierCurveTo(dir * 42, -32, dir * 15, -20, 0, 0);
+        ctx.closePath();
+        ctx.fillStyle = lg;
+        ctx.shadowColor = "rgba(0,0,0,0.22)";
+        ctx.shadowBlur = 6;
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(dir * 30, -14, tipX * 0.88, tipY * 0.88);
+        ctx.strokeStyle = "rgba(170, 240, 200, 0.38)";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      var startTime = performance.now();
+
+      function renderBloom(now) {
+        var elapsed = REDUCED ? 3.5 : (now - startTime) / 1000;
+        ctx.clearRect(0, 0, W, H);
+
+        // Smooth camera parallax lerp
+        curYaw += (targetYaw - curYaw) * 0.06;
+        curPitch += (targetPitch - curPitch) * 0.06;
+        var cosP = Math.cos(curPitch), sinP = Math.sin(curPitch);
+        var cosY = Math.cos(curYaw), sinY = Math.sin(curYaw);
+
+        // Warm golden-hour studio halo
+        var auraScale = easeOutCubic(clamp(elapsed / 1.4, 0, 1));
+        var auraPulse = 1 + Math.sin(elapsed * 1.6) * 0.04;
+        var aura = ctx.createRadialGradient(CX, CY - 34, 8, CX, CY - 34, 96 * auraScale * auraPulse);
+        aura.addColorStop(0, "rgba(255, 212, 102, 0.32)");
+        aura.addColorStop(0.5, "rgba(232, 122, 72, 0.10)");
+        aura.addColorStop(1, "rgba(232, 122, 72, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(CX, CY - 34, 100, 0, Math.PI * 2);
+        ctx.fill();
+
+        var windX = REDUCED ? 0 : Math.sin(elapsed * 1.05) * 0.6 + Math.sin(elapsed * 2.1) * 0.22;
+        var windZ = REDUCED ? 0 : Math.cos(elapsed * 0.85) * 0.4;
+
+        var stemGrow = easeOutCubic(clamp(elapsed / 0.72, 0, 1));
+        drawStemAndLeaves(stemGrow, windX);
+
+        var renderList = [];
+        for (var i = 0; i < petals.length; i++) {
+          var pt = petals[i];
+          var rawP = clamp((elapsed - pt.delay) / 1.5, 0, 1);
+          if (rawP <= 0.001) continue;
+          var mesh = getPetalMesh(pt, easeOutCubic(rawP), elapsed, windX, windZ, cosP, sinP, cosY, sinY);
+          renderList.push({ kind: "petal", depth: mesh.depth, mesh: mesh });
+        }
+
+        var stamenP = easeOutCubic(clamp((elapsed - 0.5) / 0.95, 0, 1));
+        if (stamenP > 0.01) {
+          for (var s = 0; s < stamens.length; s++) {
+            var st = stamens[s];
+            var sway = Math.sin(elapsed * 2.1 + st.phase) * 0.035;
+            var tilt = st.tilt * stamenP + sway;
+            var h = st.height * stamenP;
+            var bx = Math.sin(st.theta) * st.rad;
+            var bz = Math.cos(st.theta) * st.rad;
+            var tx = bx + Math.sin(st.theta) * Math.sin(tilt) * h;
+            var tz = bz + Math.cos(st.theta) * Math.sin(tilt) * h;
+            var ty = Math.cos(tilt) * h;
+
+            var p0 = project(bx, 5, bz, windX, windZ, cosP, sinP, cosY, sinY);
+            var p1 = project(tx, ty + 5, tz, windX, windZ, cosP, sinP, cosY, sinY);
+            renderList.push({ kind: "stamen", depth: p1.z, p0: p0, p1: p1 });
+          }
+        }
+
+        renderList.sort(function (a, b) { return a.depth - b.depth; });
+
+        for (var r = 0; r < renderList.length; r++) {
+          var item = renderList[r];
+          if (item.kind === "petal") {
+            drawPetalMesh(item.mesh);
+          } else {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(item.p0.x, item.p0.y);
+            ctx.quadraticCurveTo((item.p0.x + item.p1.x) * 0.5, item.p0.y - 12, item.p1.x, item.p1.y);
+            ctx.strokeStyle = "rgba(255, 224, 130, 0.72)";
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(item.p1.x, item.p1.y, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = "#fff5c2";
+            ctx.shadowColor = "rgba(255, 200, 70, 0.85)";
+            ctx.shadowBlur = 5;
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Rising golden pollen bokeh
+        if (!REDUCED && elapsed > 0.65) {
+          var pFade = clamp((elapsed - 0.65) / 0.8, 0, 1);
+          for (var k = 0; k < pollen.length; k++) {
+            var m = pollen[k];
+            m.y -= m.vy;
+            m.x += Math.sin(elapsed * 1.3 + m.phase) * 0.22;
+            if (m.y < 24) {
+              m.y = CY - 24 - Math.random() * 26;
+              m.x = CX + (Math.random() - 0.5) * 76;
+            }
+            var heightAlpha = Math.sin(clamp((m.y - 24) / (CY - 46), 0, 1) * Math.PI);
+            ctx.save();
+            ctx.globalAlpha = heightAlpha * 0.7 * pFade;
+            ctx.fillStyle = k % 3 === 0 ? "#ffd980" : "#fff4cc";
+            ctx.shadowColor = "#f4ca72";
+            ctx.shadowBlur = 6;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        if (!REDUCED) requestAnimationFrame(renderBloom);
+      }
+
+      requestAnimationFrame(renderBloom);
+
+      /* =======================================================
+         2. CINEMATIC AMBIENT BACKGROUND PETALS
+         ======================================================= */
+      if (!REDUCED) {
+        var bg = document.getElementById("bg-petals");
+        var bctx = bg.getContext("2d");
+        var bw = 0, bh = 0;
+
+        function resizeBg() {
+          bw = window.innerWidth;
+          bh = window.innerHeight;
+          bg.width = bw * DPR;
+          bg.height = bh * DPR;
+          bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        }
+        resizeBg();
+        window.addEventListener("resize", resizeBg);
+
+        var bgColors = ["#e5b14a", "#e07a52", "#f4ca72", "#f6d7b0"];
+        var countBg = bw < 600 ? 10 : 16;
+        var drifting = [];
+        for (var d = 0; d < countBg; d++) {
+          drifting.push({
+            x: Math.random() * bw,
+            y: Math.random() * bh,
+            size: 4.5 + Math.random() * 5.5,
+            vy: 0.32 + Math.random() * 0.55,
+            vx: -0.22 + Math.random() * 0.44,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.022,
+            tumble: Math.random() * Math.PI * 2,
+            vtumble: 0.016 + Math.random() * 0.026,
+            swayPhase: Math.random() * Math.PI * 2,
+            color: bgColors[d % bgColors.length],
+            alpha: 0.16 + Math.random() * 0.30
+          });
+        }
+
+        function renderBg(now) {
+          var t = now / 1000;
+          bctx.clearRect(0, 0, bw, bh);
+          for (var i = 0; i < drifting.length; i++) {
+            var p = drifting[i];
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(t * 0.8 + p.swayPhase) * 0.38;
+            p.rot += p.vrot;
+            p.tumble += p.vtumble;
+
+            if (p.y > bh + 20) { p.y = -18; p.x = Math.random() * bw; }
+            if (p.x > bw + 20) p.x = -18;
+            if (p.x < -20) p.x = bw + 18;
+
+            bctx.save();
+            bctx.translate(p.x, p.y);
+            bctx.rotate(p.rot);
+            bctx.scale(1, 0.35 + Math.abs(Math.cos(p.tumble)) * 0.65);
+            bctx.globalAlpha = p.alpha;
+            bctx.fillStyle = p.color;
+            bctx.beginPath();
+            bctx.moveTo(0, -p.size);
+            bctx.bezierCurveTo(p.size * 0.9, -p.size * 0.3, p.size * 0.7, p.size * 0.8, 0, p.size);
+            bctx.bezierCurveTo(-p.size * 0.7, p.size * 0.8, -p.size * 0.9, -p.size * 0.3, 0, -p.size);
+            bctx.fill();
+            bctx.restore();
+          }
+          requestAnimationFrame(renderBg);
+        }
+        requestAnimationFrame(renderBg);
+      }
+
+      /* =======================================================
+         3. COPY URL & PRECISION REDIRECT TIMER
+         ======================================================= */
+      var copyBtn = document.getElementById("copyUrl");
+      var copyLabel = document.getElementById("copyLabel");
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(TARGET).then(function () {
+            copyLabel.textContent = "Copied";
+            setTimeout(function () { copyLabel.textContent = "Copy"; }, 1600);
+          });
+        }
+      });
+
+      document.getElementById("fill").style.setProperty("--wait", SECONDS + "s");
+      var countEl = document.getElementById("count");
+      var pctEl = document.getElementById("pct");
+      var redirectStart = performance.now() + 350;
+      var totalMs = SECONDS * 1000;
+      var done = false;
+
+      function go() {
+        if (done) return;
+        done = true;
+        window.location.replace(TARGET);
+      }
+
+      var timer = setInterval(function () {
+        var elapsedMs = Math.max(0, performance.now() - redirectStart);
+        var ratio = clamp(elapsedMs / totalMs, 0, 1);
+        pctEl.textContent = Math.round(ratio * 100) + "%";
+
+        var left = Math.ceil((totalMs - elapsedMs) / 1000);
+        if (elapsedMs >= totalMs) {
+          clearInterval(timer);
+          countEl.textContent = "Opening the shop…";
+          pctEl.textContent = "100%";
+          go();
+          return;
+        }
+        countEl.textContent = "Redirecting in " + left + " second" + (left === 1 ? "" : "s") + "…";
+      }, 100);
+
+      document.getElementById("go").addEventListener("click", function () {
+        clearInterval(timer);
+      });
+    })();
+  </script>
+</body>
+</html>
