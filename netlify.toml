@@ -1,7 +1,7 @@
 # Temporary "we have moved" page. Every path on this site shows it and then forwards the visitor to the new shop.
 [build]
-  command = "true"
-  publish = "."
+  command = "node build.js"
+  publish = "dist"
 
 [build.environment]
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
